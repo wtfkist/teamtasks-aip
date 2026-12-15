@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задачи команды · Справочник Python</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162c46;background:#eef3f8;
+font:16px/1.6 "Segoe UI",sans-serif}header{background:#162c46;color:white}
+main,header div{max-width:980px;margin:auto;padding:28px}
+header b{color:#68edc1;letter-spacing:1px}h1,h2,h3{line-height:1.2}
+nav{display:flex;flex-wrap:wrap;gap:12px}nav a{color:white;padding:5px 14px;
+border:1px solid #6f98bd;text-decoration:none;border-radius:6px}
+nav a:hover{background:#255cd6}h2{font-size:30px;margin:25px 0 8px}
+h3{margin:32px 0 10px;color:#0b7056}dl{background:white;border-radius:10px;
+border:1px solid #dae4ed;overflow:hidden}
+dt{background:#f8fbff;padding:14px 20px;
+color:#2551a5;overflow-wrap:anywhere;border-bottom:1px solid #e3ebf2;
+font:16px/1.5 Consolas,monospace}dd{margin:0;padding:16px 20px}
+span.code{line-height:1.8}em{color:#506883;font-style:normal}
+a{color:#2256bf}code{color:#0a6658;font-size:15px}p{margin:8px 0}
+@media print{body{background:white}dl{break-inside:avoid}nav{display:none}}
+</style></head>
+<body><header id="top"><div><b>ЗАДАЧИ КОМАНДЫ &nbsp; / &nbsp; PYDOC</b>
+<h1>Справочник по коду</h1>
+<nav><a href="#main">Запуск и действия</a><a href="#storage">База данных</a>
+<a href="#ui">Интерфейс</a></nav></div></header><main><h2 id="main">main.py</h2>
+<p>Запуск приложения и обработка действий пользователя.</p>
+<h3>Класс App</h3>
+Связь между окном и базой данных.<br><br><em>Поле</em> <code>store</code> — Объект Store с операциями над задачами.<br><em>Поле</em> <code>ui</code> — Набор виджетов View.<br><em>Поле</em> <code>current</code> — Номер открытой задачи или None в режиме добавления.<br><em>Поле</em> <code>filters</code> — Кортеж из имени и двух границ последнего успешного поиска.
+<dl><dt><strong>__init__</strong>(self, root, store)</dt><dd><span class="code">Показать задачи и связать кнопки с обработчиками.<br>
+ <br>
+<em>Параметр</em> <code>root</code> — Корневое окно tk.Tk.<br>
+<em>Параметр</em> <code>Store store</code> — Открытая база данных.<br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<dl><dt><strong>run</strong>(self, action, event=None)</dt><dd><span class="code">Перехватить ошибки команд, вызванных кнопкой или событием Tk.<br>
+ <br>
+<em>Параметр</em> <code>action</code> — Метод без аргументов.<br>
+<em>Параметр</em> <code>event</code> — Необязательное событие Tk, переданное через bind.<br>
+<em>Результат</em> — None. При ошибке форма остаётся доступной для исправления.</span></dd></dl>
+
+<dl><dt><strong>edit</strong>(self, row=None)</dt><dd><span class="code">Заполнить карточку задачи и переключить доступность действий.<br>
+ <br>
+<em>Параметр</em> <code>row</code> — Запись из базы или None для пустой формы.<br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<dl><dt><strong>pick</strong>(self)</dt><dd><span class="code">Открыть выбранную строку, игнорируя снятие выделения.<br>
+ <br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<dl><dt><strong>open_number</strong>(self)</dt><dd><span class="code">Открыть номер из шапки, даже если его скрывал фильтр.<br>
+ <br>
+<em>Результат</em> — None.<br>
+<em>Исключение</em> <code>ValueError</code> — Номер неверен или отсутствует в базе.</span></dd></dl>
+
+<dl><dt><strong>find</strong>(self, message='')</dt><dd><span class="code">Применить заполненные условия поиска одновременно.<br>
+ <br>
+<em>Параметр</em> <code>str message</code> — Подпись под обновлённым списком.<br>
+<em>Результат</em> — None.<br>
+<em>Исключение</em> <code>ValueError</code> — Даты не образуют допустимый интервал.</span></dd></dl>
+
+<dl><dt><strong>reset</strong>(self, message='')</dt><dd><span class="code">Очистить фильтры и показать все задачи.<br>
+ <br>
+<em>Параметр</em> <code>str message</code> — Необязательная подпись под таблицей.<br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<dl><dt><strong>save</strong>(self)</dt><dd><span class="code">Добавить или изменить задачу и показать её номер под таблицей.<br>
+ <br>
+<em>Результат</em> — None.<br>
+<em>Исключение</em> <code>ValueError</code> — Значения формы некорректны.</span></dd></dl>
+
+<dl><dt><strong>toggle</strong>(self)</dt><dd><span class="code">Переключить статус, сохранив фильтры поиска.<br>
+ <br>
+<em>Результат</em> — None.<br>
+<em>Исключение</em> <code>ValueError</code> — Открытая задача уже удалена.</span></dd></dl>
+
+<dl><dt><strong>delete</strong>(self)</dt><dd><span class="code">Удалить открытую задачу после подтверждения.<br>
+ <br>
+<em>Результат</em> — None. При отказе ничего не изменяется.<br>
+<em>Исключение</em> <code>ValueError</code> — Открытая задача уже удалена.</span></dd></dl>
+
+<dl><dt><strong>main</strong>()</dt><dd><span class="code">Прочитать путь из консоли, запустить окно и закрыть базу при выходе.<br>
+ <br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<p><a href="#top">К оглавлению ↑</a></p>
+<h2 id="storage">storage.py</h2>
+<p>Хранение задач и исполнителей в SQLite. Сроки имеют точность до минуты.</p>
+<dl><dt><strong>parse_number</strong>(value)</dt><dd><span class="code">Проверить номер перед передачей в SQLite.<br>
+ <br>
+<em>Параметр</em> <code>value</code> — Номер задачи как строка или целое число.<br>
+<em>Результат</em> — Положительное целое, помещающееся в INTEGER SQLite.<br>
+<em>Исключение</em> <code>ValueError</code> — Номер неверен или вне диапазона.</span></dd></dl>
+
+<dl><dt><strong>moment</strong>(text, end=False)</dt><dd><span class="code">Проверить дату и привести её к формату, пригодному для сравнения.<br>
+ <br>
+<em>Параметр</em> <code>str text</code> — Дата ГГГГ-ММ-ДД с необязательным временем ЧЧ:ММ.<br>
+<em>Параметр</em> <code>bool end</code> — При отсутствии времени взять конец дня вместо начала.<br>
+<em>Результат</em> — Строка ГГГГ-ММ-ДД ЧЧ:ММ.<br>
+<em>Исключение</em> <code>ValueError</code> — Неверный формат или несуществующая дата.</span></dd></dl>
+
+<dl><dt><strong>interval</strong>(start, end)</dt><dd><span class="code">Подготовить обе границы периода поиска.<br>
+ <br>
+<em>Параметр</em> <code>str start</code> — Начало или пустая строка.<br>
+<em>Параметр</em> <code>str end</code> — Окончание или пустая строка.<br>
+<em>Результат</em> — Пара строк с первой и последней допустимыми минутами.<br>
+<em>Исключение</em> <code>ValueError</code> — Неверная дата или обратный порядок границ.</span></dd></dl>
+
+<dl><dt><strong>clean_name</strong>(text)</dt><dd><span class="code">Привести пробелы в одном имени к единому виду.<br>
+ <br>
+<em>Параметр</em> <code>str text</code> — Имя либо пустой поисковый запрос.<br>
+<em>Результат</em> — Строка без лишних пробелов.<br>
+<em>Исключение</em> <code>ValueError</code> — Для поиска указано несколько исполнителей.</span></dd></dl>
+
+<dl><dt><strong>people</strong>(text)</dt><dd><span class="code">Убрать лишние пробелы и повторные имена с учётом кириллицы.<br>
+ <br>
+<em>Параметр</em> <code>str text</code> — Имена исполнителей через запятую.<br>
+<em>Результат</em> — Словарь, где ключ — имя без учёта регистра, значение — оригинал.<br>
+<em>Исключение</em> <code>ValueError</code> — Одно из имён пустое.</span></dd></dl>
+
+<h3>Класс Store</h3>
+База задач одного окна программы.<br><br><em>Поле</em> <code>db</code> — Соединение sqlite3.Connection с доступом по именам полей.
+<dl><dt><strong>__init__</strong>(self, path)</dt><dd><span class="code">Открыть файл и создать отсутствующие таблицы.<br>
+ <br>
+<em>Параметр</em> <code>path</code> — Путь к файлу SQLite или строка «:memory:».<br>
+<em>Результат</em> — None.<br>
+<em>Исключение</em> <code>ValueError</code> — Вместо пути передана пустая строка.<br>
+<em>Исключение</em> <code>sqlite3.Error</code> — Базу нельзя открыть или подготовить.</span></dd></dl>
+
+<dl><dt><strong>close</strong>(self)</dt><dd><span class="code">Закрыть соединение с базой.<br>
+ <br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<dl><dt><strong>save</strong>(self, title, due, names, number=None)</dt><dd><span class="code">Добавить задачу или сохранить её заполненную форму целиком.<br>
+ <br>
+<em>Параметр</em> <code>str title</code> — Описание задачи.<br>
+<em>Параметр</em> <code>str due</code> — Дедлайн, без времени подразумевается 23:59.<br>
+<em>Параметр</em> <code>str names</code> — Один или несколько исполнителей через запятую.<br>
+<em>Параметр</em> <code>int number</code> — Номер для изменения или None для создания.<br>
+<em>Результат</em> — Целый номер сохранённой задачи.<br>
+<em>Исключение</em> <code>ValueError</code> — Некорректные данные или неизвестный номер.<br>
+<em>Исключение</em> <code>sqlite3.Error</code> — Сбой записи. Изменения откатываются вместе.</span></dd></dl>
+
+<dl><dt><strong>search</strong>(self, user='', start='', end='', number=None)</dt><dd><span class="code">Найти задачи по точному имени, включительным границам и номеру.<br>
+ <br>
+<em>Параметр</em> <code>str user</code> — Полное имя. Пустая строка снимает условие.<br>
+<em>Параметр</em> <code>str start</code> — Начало интервала или пустая строка.<br>
+<em>Параметр</em> <code>str end</code> — Конец интервала или пустая строка.<br>
+<em>Параметр</em> <code>int number</code> — Номер одной задачи или None для всех номеров.<br>
+<em>Результат</em> — Список строк SQLite с полями id, title, due, done и names.<br>
+<em>Исключение</em> <code>ValueError</code> — Ошибка даты, порядка границ, имени или номера.<br>
+<em>Исключение</em> <code>sqlite3.Error</code> — Чтение из базы невозможно.</span></dd></dl>
+
+<dl><dt><strong>get</strong>(self, number)</dt><dd><span class="code">Получить данные для редактора независимо от фильтров.<br>
+ <br>
+<em>Параметр</em> <code>number</code> — Номер как строка или целое число.<br>
+<em>Результат</em> — Одна строка sqlite3.Row с теми же полями, что в search.<br>
+<em>Исключение</em> <code>ValueError</code> — Номер неверен или задача не найдена.<br>
+<em>Исключение</em> <code>sqlite3.Error</code> — Базу не удалось прочитать.</span></dd></dl>
+
+<dl><dt><strong>toggle</strong>(self, number)</dt><dd><span class="code">Сменить статус на противоположный.<br>
+ <br>
+<em>Параметр</em> <code>int number</code> — Номер задачи.<br>
+<em>Результат</em> — None.<br>
+<em>Исключение</em> <code>ValueError</code> — Номер неверен или не найден.<br>
+<em>Исключение</em> <code>sqlite3.Error</code> — Не удалось изменить статус.</span></dd></dl>
+
+<dl><dt><strong>delete</strong>(self, number)</dt><dd><span class="code">Удалить задачу вместе с привязками исполнителей.<br>
+ <br>
+<em>Параметр</em> <code>int number</code> — Номер задачи.<br>
+<em>Результат</em> — None.<br>
+<em>Исключение</em> <code>ValueError</code> — Номер неверен или не найден.<br>
+<em>Исключение</em> <code>sqlite3.Error</code> — Не удалось удалить задачу.</span></dd></dl>
+
+<p><a href="#top">К оглавлению ↑</a></p>
+<h2 id="ui">ui.py</h2>
+<p>Внешний вид окна. Обработчики кнопок подключаются в main.py.</p>
+<dl><dt><strong>label</strong>(parent, text, font=('Segoe UI', 10, 'bold'), color='#162c46')</dt><dd><span class="code">Создать надпись на фоне родительского блока.<br>
+ <br>
+<em>Параметр</em> <code>parent</code> — Контейнер Tk.<br>
+<em>Параметр</em> <code>str text</code> — Подпись.<br>
+<em>Параметр</em> <code>tuple font</code> — Гарнитура, размер и начертание.<br>
+<em>Параметр</em> <code>str color</code> — Цвет текста.<br>
+<em>Результат</em> — Виджет tk.Label без размещения.</span></dd></dl>
+
+<dl><dt><strong>field</strong>(parent, width)</dt><dd><span class="code">Создать однострочное поле со сменой рамки при фокусе.<br>
+ <br>
+<em>Параметр</em> <code>parent</code> — Контейнер Tk.<br>
+<em>Параметр</em> <code>int width</code> — Желаемая ширина в символах.<br>
+<em>Результат</em> — Виджет tk.Entry без размещения.</span></dd></dl>
+
+<dl><dt><strong>task_table</strong>(parent)</dt><dd><span class="code">Добавить прокручиваемую таблицу со статусами.<br>
+ <br>
+<em>Параметр</em> <code>parent</code> — Контейнер в левой части окна.<br>
+<em>Результат</em> — Объект ttk.Treeview с одиночным выбором строки.</span></dd></dl>
+
+<h3>Класс View</h3>
+Виджеты окна планировщика.<br><br><em>Поле</em> <code>buttons</code> — Словарь кнопок по названию действия.<br><em>Поле</em> <code>fields</code> — Словарь однострочных полей по назначению.<br><em>Поле</em> <code>title</code> — Многострочное поле описания.<br><em>Поле</em> <code>heading</code> — Заголовок редактора с номером открытой задачи.<br><em>Поле</em> <code>table</code> — Таблица, идентификатор строки совпадает с номером в БД.<br><em>Поле</em> <code>status</code> — Подпись со счётчиками и результатом действия.
+<dl><dt><strong>__init__</strong>(self, root)</dt><dd><span class="code">Собрать шапку, редактор, фильтры и таблицу.<br>
+ <br>
+<em>Параметр</em> <code>root</code> — Главное окно tk.Tk.<br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<dl><dt><strong>button</strong>(self, parent, key, text, bg='#e7effe', fg='#255cd6')</dt><dd><span class="code">Создать кнопку и запомнить её для подключения команды.<br>
+ <br>
+<em>Параметр</em> <code>parent</code> — Контейнер для кнопки.<br>
+<em>Параметр</em> <code>str key</code> — Ключ действия в buttons.<br>
+<em>Параметр</em> <code>str text</code> — Подпись на кнопке.<br>
+<em>Параметр</em> <code>str bg</code> — Цвет фона.<br>
+<em>Параметр</em> <code>str fg</code> — Цвет текста.<br>
+<em>Результат</em> — Созданная кнопка tk.Button.</span></dd></dl>
+
+<dl><dt><strong>editor</strong>(self, parent)</dt><dd><span class="code">Разместить справа поля карточки и кнопки работы с задачей.<br>
+ <br>
+<em>Параметр</em> <code>parent</code> — Общий контейнер под шапкой.<br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<dl><dt><strong>filters</strong>(self, parent)</dt><dd><span class="code">Разместить поиск по имени и границам периода.<br>
+ <br>
+<em>Параметр</em> <code>parent</code> — Общий контейнер под шапкой.<br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<dl><dt><strong>show</strong>(self, rows, message='')</dt><dd><span class="code">Обновить строки таблицы и счётчики по результатам поиска.<br>
+ <br>
+<em>Параметр</em> <code>rows</code> — Список задач из Store.search.<br>
+<em>Параметр</em> <code>str message</code> — Сообщение о последнем действии.<br>
+<em>Результат</em> — None.</span></dd></dl>
+
+<p><a href="#top">К оглавлению ↑</a></p></main></body></html>
