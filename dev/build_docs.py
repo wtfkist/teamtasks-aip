@@ -83,5 +83,5 @@ if __name__ == "__main__":
     output = Path("docs/index.html")
     output.parent.mkdir(exist_ok=True)
     page = TEMPLATE + "\n".join(sections) + "</main></body></html>"
-    output.write_text(page, encoding="utf-8")
+    output.write_text(page, encoding="utf-8", newline="\n")
     print(output.as_posix())
